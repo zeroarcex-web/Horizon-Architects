@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Architects | Премиальная Архитектура</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+
+        :root {
+            --accent: #c5a059;
+            --dark: #121212;
+            --light: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .text-accent { color: var(--accent); }
+        .bg-accent { background-color: var(--accent); }
+        
+        /* Анимация появления */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        /* Эффект для карточек */
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+        .project-card img {
+            transition: transform 0.5s ease;
+        }
+
+        /* Мобильное меню */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Навигация -->
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter uppercase">
+                Horizon<span class="text-accent">.</span>
+            </div>
+            
+            <!-- Десктоп ссылки -->
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-semibold">
+                <a href="#home" class="hover:text-accent transition">Главная</a>
+                <a href="#about" class="hover:text-accent transition">О нас</a>
+                <a href="#projects" class="hover:text-accent transition">Проекты</a>
+                <a href="#contact" class="hover:text-accent transition">Контакты</a>
+            </div>
+
+            <!-- Бургер -->
+            <button id="menu-btn" class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Мобильное меню -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black z-[60] flex flex-col items-center justify-center space-y-8 text-2xl uppercase tracking-widest -translate-y-full">
+        <button id="close-btn" class="absolute top-6 right-6 text-3xl">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#home" class="mobile-link hover:text-accent">Главная</a>
+        <a href="#about" class="mobile-link hover:text-accent">О нас</a>
+        <a href="#projects" class="mobile-link hover:text-accent">Проекты</a>
+        <a href="#contact" class="mobile-link hover:text-accent">Контакты</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2070" alt="Архитектурное здание" class="w-full h-full object-cover opacity-40">
+        </div>
+        <div class="relative z-10 text-center px-6">
+            <h1 class="text-5xl md:text-8xl font-bold mb-6 reveal">Создаем Будущее</h1>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto text-gray-300 mb-8 reveal" style="transition-delay: 0.2s;">
+                Проектирование инновационных пространств, где эстетика встречается с функциональностью.
+            </p>
+            <a href="#projects" class="inline-block bg-accent text-black px-8 py-4 rounded-full font-bold uppercase tracking-widest hover:scale-105 transition reveal" style="transition-delay: 0.4s;">Смотреть проекты</a>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-accent"></i>
+        </div>
+    </section>
+
+    <!-- О нас -->
+    <section id="about" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 italic">Мы верим в силу формы и света</h2>
+                <p class="text-gray-400 mb-6 leading-relaxed text-lg">
+                    С 2012 года Horizon Architects создает знаковые объекты по всему миру. Мы не просто строим здания, мы формируем среду для жизни и творчества.
+                </p>
+                <div class="flex space-x-12 mt-10">
+                    <div>
+                        <div class="text-3xl font-bold text-accent">150+</div>
+                        <div class="text-xs uppercase tracking-widest text-gray-500">Проектов</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-accent">24</div>
+                        <div class="text-xs uppercase tracking-widest text-gray-500">Награды</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-accent">12</div>
+                        <div class="text-xs uppercase tracking-widest text-gray-500">Лет опыта</div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative reveal" style="transition-delay: 0.3s;">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2069" alt="Интерьер офиса" class="rounded-lg shadow-2xl">
+                <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-lg -z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Проекты -->
+    <section id="projects" class="py-24 bg-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-16 reveal">
+                <div>
+                    <span class="text-accent uppercase tracking-[0.3em] text-sm">Портфолио</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-2">Наши Работы</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Карта 1 -->
+                <div class="project-card relative overflow-hidden rounded-xl h-96 group reveal">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6199f7a099?auto=format&fit=crop&q=80&w=2070" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+                        <h3 class="text-2xl font-bold">The Nordic Villa</h3>
+                        <p class="text-accent text-sm uppercase mb-4">Жилая недвижимость</p>
+                        <button class="text-white border-b border-accent self-start">Детали</button>
+                    </div>
+                </div>
+                <!-- Карта 2 -->
+                <div class="project-card relative overflow-hidden rounded-xl h-96 group reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2070" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+                        <h3 class="text-2xl font-bold">Glass Tower</h3>
+                        <p class="text-accent text-sm uppercase mb-4">Коммерческая</p>
+                        <button class="text-white border-b border-accent self-start">Детали</button>
+                    </div>
+                </div>
+                <!-- Карта 3 -->
+                <div class="project-card relative overflow-hidden rounded-xl h-96 group reveal" style="transition-delay: 0.4s;">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=2070" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+                        <h3 class="text-2xl font-bold">Urban Loft</h3>
+                        <p class="text-accent text-sm uppercase mb-4">Реновация</p>
+                        <button class="text-white border-b border-accent self-start">Детали</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="py-24 px-6 max-w-4xl mx-auto text-center">
+        <div class="reveal">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8">Готовы обсудить проект?</h2>
+            <p class="text-gray-400 mb-12">Оставьте заявку, и наш ведущий архитектор свяжется с вами в течение рабочего дня.</p>
+            
+            <form id="contactForm" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <input type="text" placeholder="Ваше имя" required class="w-full bg-white/5 border border-white/20 p-4 rounded-lg focus:border-accent outline-none transition">
+                    <input type="email" placeholder="Email" required class="w-full bg-white/5 border border-white/20 p-4 rounded-lg focus:border-accent outline-none transition">
+                </div>
+                <textarea rows="4" placeholder="Ваше сообщение" class="w-full bg-white/5 border border-white/20 p-4 rounded-lg focus:border-accent outline-none transition"></textarea>
+                <button type="submit" class="w-full bg-accent text-black font-bold py-4 rounded-lg uppercase tracking-widest hover:bg-yellow-600 transition">Отправить</button>
+            </form>
+            <div id="successMsg" class="hidden mt-6 text-accent bg-accent/10 p-4 rounded-lg">
+                Спасибо! Ваша заявка принята.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:row justify-between items-center space-y-6 md:space-y-0">
+            <div class="text-xl font-bold uppercase">Horizon<span class="text-accent">.</span></div>
+            <div class="flex space-x-6 text-gray-500">
+                <a href="#" class="hover:text-accent"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-accent"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="hover:text-accent"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <div class="text-sm text-gray-600 italic">© 2024 Все права защищены.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Анимация при скролле
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add("active");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+
+        // Мобильное меню
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('-translate-y-full');
+            mobileMenu.classList.toggle('translate-y-0');
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Обработка формы
+        const contactForm = document.getElementById('contactForm');
+        const successMsg = document.getElementById('successMsg');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.classList.add('hidden');
+            successMsg.classList.remove('hidden');
+            
+            // Здесь можно добавить логику отправки на сервер
+            console.log("Форма отправлена");
+        });
+    </script>
+</body>
+</html>
